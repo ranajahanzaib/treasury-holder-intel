@@ -1,0 +1,57 @@
+{
+  "id": "franklin-onchain-government-money-fund",
+  "product_name": "Franklin OnChain U.S. Government Money Fund",
+  "legal_name": "Franklin OnChain U.S. Government Money Fund",
+  "symbol": "BENJI",
+  "issuer": "Franklin Templeton",
+  "asset_structure": "Tokenized registered fund share; issuer documentation identifies BENJI as the fund token",
+  "jurisdiction": null,
+  "verification_status": "in_review",
+  "evidence": [
+    {
+      "kind": "issuer",
+      "url": "https://digitalassets.franklintempleton.com/benji/benji-contracts/",
+      "supports": "Issuer lists the Ethereum Fund Token address as 0x3DDc84940Ab509C11B20B76B466933f40b750dc9 and lists related modules.",
+      "checked_at": "2026-12-09T10:20:54Z"
+    },
+    {
+      "kind": "issuer",
+      "url": "https://digitalassets.franklintempleton.com/benji/",
+      "supports": "Issuer describes the product as Franklin OnChain U.S. Government Money Fund and its Benji tokenization platform.",
+      "checked_at": "2026-12-09T10:20:54Z"
+    },
+    {
+      "kind": "onchain",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "supports": "Ethereum mainnet eth_getCode returned contract bytecode; eth_call returned the issuer's stated fund name, BENJI symbol, 18 decimals, and totalSupply at the finalized head. Snapshot block and raw response should be captured before verification promotion.",
+      "checked_at": "2026-12-09T10:20:54Z"
+    }
+  ],
+  "deployments": [
+    {
+      "chain_id": 1,
+      "address": "0x3DDc84940Ab509C11B20B76B466933f40b750dc9",
+      "deployment_block": null,
+      "token_decimals": 18,
+      "share_class": null,
+      "accounting_model": null,
+      "proxy_type": "upgradeable proxy suspected; implementation and admin require verification",
+      "nav_oracles": [],
+      "subscription_contracts": [],
+      "redemption_contracts": [],
+      "allowlist_contracts": [],
+      "related_contracts": [
+        "0xD7644d80575678C027CED844bbeEF5Ad12277d40",
+        "0x14DD78f8Ca45231dCe301AdEae179dcbEE40427E",
+        "0x55dd370DeDe1AD474d3543Be06452615d3B5b162",
+        "0x648a6e41B4e445506b848cE49FfEF827651ab4f5",
+        "0x8C8Bfc3151C2161a4baD77268e246A08e5D9c666",
+        "0xBA5314385d4A849f8D8dBFb867b67547683F8a93",
+        "0xA2Bd91Fb0c8258134706629edf7464C14bAB8b66"
+      ],
+      "custody_or_bridge_addresses": [],
+      "evidence_status": "reviewed",
+      "supported_capabilities": ["issuer-listed token contract address"]
+    }
+  ]
+}

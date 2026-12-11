@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treasurylens.org/schemas/fund-registry.schema.json",
+  "title": "TreasuryLens fund registry entry",
+  "type": "object",
+  "required": ["id", "product_name", "verification_status", "evidence", "deployments"],
+  "properties": {
+    "id": {"type":"string", "pattern":"^[a-z0-9][a-z0-9-]*$"},
+    "product_name": {"type":"string", "minLength":1},
+    "legal_name": {"type":["string","null"]},
+    "symbol": {"type":["string","null"]},
+    "issuer": {"type":["string","null"]},
+    "asset_structure": {"type":["string","null"]},
+    "jurisdiction": {"type":["string","null"]},
+    "verification_status": {"enum":["in_review","verified","rejected"]},
+    "evidence": {"type":"array", "items":{"$ref":"#/$defs/evidence"}},
+    "deployments": {"type":"array", "items":{"$ref":"#/$defs/deployment"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "type":"object", "required":["kind","url","supports","checked_at"],
+      "properties": {
+        "kind":{"enum":["issuer","prospectus","onchain","explorer","other"]},
+        "url":{"type":"string","format":"uri"},
+        "supports":{"type":"string","minLength":1},
+        "checked_at":{"type":"string","format":"date-time"}
+      }, "additionalProperties":false
+    },
+    "deployment": {
+      "type":"object", "required":["chain_id","address","evidence_status"],
+      "properties": {
+        "chain_id":{"type":"integer","minimum":1},
+        "address":{"type":"string","pattern":"^0x[0-9a-fA-F]{40}$"},
+        "deployment_block":{"type":["integer","null"],"minimum":0},
+        "token_decimals":{"type":["integer","null"],"minimum":0,"maximum":36},
+        "share_class":{"type":["string","null"]},
+        "accounting_model":{"enum":["fixed_nav_distributions","appreciating_nav","rebasing","accumulating_share","custom",null]},
+        "proxy_type":{"type":["string","null"]},
+        "nav_oracles":{"type":"array","items":{"type":"string"}},
+        "subscription_contracts":{"type":"array","items":{"type":"string"}},
+        "redemption_contracts":{"type":"array","items":{"type":"string"}},
+        "allowlist_contracts":{"type":"array","items":{"type":"string"}},
+        "related_contracts":{"type":"array","items":{"type":"string"}},
+        "custody_or_bridge_addresses":{"type":"array","items":{"type":"string"}},
+        "evidence_status":{"enum":["unverified","conflicting","reviewed","verified"]},
+        "supported_capabilities":{"type":"array","items":{"type":"string"}}
+      }, "additionalProperties":false
+    }
+  }
+}

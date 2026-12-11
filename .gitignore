@@ -5,6 +5,9 @@ node_modules
 test/node_modules
 .pnp
 .pnp.js
+.pnpm-store
+.go
+bin/
 
 # Testing
 coverage
@@ -40,6 +43,7 @@ test-timings.json
 
 # Cache
 *.tsbuildinfo
+.cache
 
 # Misc
 .DS_Store
@@ -83,3 +87,6 @@ __pycache__/
 htmlcov/
 
 PLAN.md
+
+/indexer
+apps/web/AGENTS.md

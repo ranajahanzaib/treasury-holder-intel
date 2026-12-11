@@ -1,10 +1,11 @@
-Fixes #<issue_number_goes_here>
+## Summary
 
-> It's a good idea to open an issue first for discussion.
+<!-- Describe the change and the problem it solves. -->
 
-**Description**
-A brief summary of what this PR does and why.
+## Related issue
+
+<!-- Link the issue this pull request addresses, if applicable. -->
 
 - [ ] Tests pass
-- [ ] README updated if needed
-- [ ] No breaking changes (or described below)
+- [ ] Documentation updated where needed
+- [ ] Breaking changes are described above

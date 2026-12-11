@@ -4,6 +4,6 @@
 
 Please do not report security vulnerabilities through public GitHub issues.
 
-Instead, report them via GitHub's private [Security Advisories](../../security/advisories/new) feature. Include as much detail as possible: a description of the issue, steps to reproduce, and potential impact.
+Instead, report them through the repository's [private vulnerability reporting page](https://github.com/ranajahanzaib/treasury-holder-intel/security/advisories/new). Include a description of the issue, reproduction steps, and potential impact.
 
-You can expect an acknowledgment within 48 hours and a resolution timeline once the issue is confirmed.
+Include the affected version or commit, reproduction steps, and potential impact. Reports will be reviewed and updates provided as information becomes available. Do not include credentials or personal data unless needed to demonstrate the issue; redact them whenever possible.

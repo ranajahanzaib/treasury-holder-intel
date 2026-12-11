@@ -19,7 +19,7 @@ jobs:
           node-version: 22
       - uses: pnpm/action-setup@v6
         with:
-          version: 12
+          version: 12.3.4
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:check
       - run: pnpm test
